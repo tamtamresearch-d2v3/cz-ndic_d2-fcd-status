@@ -1,6 +1,6 @@
 == Message examples
 
-Samples are part of the specification package `{schema-uri}.zip` (directory `samples`).
+Samples are part of the specification package `{spec-zip}` (directory `samples`).
 
 === fcd-all-lorry-car-sample.xml – segment with a separated traffic flow
 

@@ -1,6 +1,6 @@
 == Příklady zpráv
 
-Vzorky jsou součástí balíčku specifikace `{schema-uri}.zip` (adresář `samples`).
+Vzorky jsou součástí balíčku specifikace `{spec-zip}` (adresář `samples`).
 
 === fcd-all-lorry-car-sample.xml – segment s odděleným dopravním proudem
 

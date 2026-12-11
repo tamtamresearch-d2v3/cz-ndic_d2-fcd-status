@@ -251,6 +251,40 @@ sections travelled; the last update of the segment state occurs when the last ve
 difference between `timeDefault` and `timeValue` is therefore the age of the input data used and a measure
 of the system's reaction time.
 
+[[zpracovani]]
+=== Processing by the consumer
+
+* *Location:* `pertinentLocation` refers to the FCD section set of the format `x-format:cz-ndic_d2-pls-v2.0` by
+  identifier and version; if the message refers to a version the consumer does not have, it loads the current set.
+  The segment can also be determined from the identifier `TS<from>T<to>` and the ALERT-C location table
+  (<<polohy>>).
+* *Values:* a value is determined by the segment, the `basicData` type and the vehicle type; a new publication
+  replaces the previous values (<<struktura>>).
+* *Missing data:* a segment or vehicle type missing from the publication has no current data – it is not to be
+  interpreted as free-flowing traffic (<<dostupnost>>).
+* *Age and reliability:* the age of the input data is the difference between `timeDefault` and
+  `measurementOrCalculationTime/timeValue`, reliability is given by `@supplierCalculatedDataQuality`
+  (<<platnost>>, <<kvalita>>).
+* *NDIC extension:* a consumer that does not know the extension skips it; the traffic status `trafficStatus` is
+  in the model (<<rozsireni>>).
+include::{kitdir}/shared/en/zpracovani.adoc[]
+
+[[validace]]
+=== Validation
+
+include::{kitdir}/shared/en/validace.adoc[]
+* each combination of segment, `basicData` type and vehicle type at most once; the `pertinentLocation` reference to
+  an existing section of the FCD set including the version (<<struktura>>),
+* `roa:TrafficStatus` only for all vehicles; the vehicle type of `roa:TrafficSpeed` in
+  `forVehiclesWithCharacteristicsOf/vehicleType`, of `roa:TravelTimeData` in `vehicleType` (<<kategorie>>),
+* `travelTimeDelay` = `travelTime` − `freeFlowTravelTime`, at least 0 (<<rychlost>>),
+* `trafficStatus` and the traffic level according to the ratio of the current speed to the free-flow speed
+  (<<stav>>, <<stupne>>),
+* at most one `queueInformation` per segment; `fromPoint` and `toPoint` 0–100 with at most two decimal places
+  (<<kolony>>),
+* quality attributes according to <<kvalita>>; `periodDefault` and `timeDefault` in every publication
+  (<<platnost>>).
+
 [[polohy]]
 == Location referencing
 

@@ -245,6 +245,37 @@ intervalech přepočítávají na projeté úseky; poslední aktualizace stavu s
 poslední vozidlo. Rozdíl `timeDefault` a `timeValue` je tedy stáří použitých vstupních dat a určitým
 měřítkem reakční doby systému.
 
+[[zpracovani]]
+=== Zpracování u odběratele
+
+* *Poloha:* `pertinentLocation` odkazuje do sady úseků FCD formátu `x-format:cz-ndic_d2-pls-v2.0` identifikátorem
+  a verzí; odkazuje-li zpráva na verzi, kterou odběratel nemá, načte aktuální sadu. Segment lze určit i
+  z identifikátoru `TS<od>T<do>` a lokační tabulky ALERT-C (<<polohy>>).
+* *Hodnoty:* hodnotu určuje segment, typ `basicData` a typ vozidla; nová publikace nahrazuje hodnoty předchozí
+  (<<struktura>>).
+* *Chybějící data:* segment nebo typ vozidla, který v publikaci chybí, nemá aktuální data – nevykládat jako volný
+  provoz (<<dostupnost>>).
+* *Stáří a spolehlivost:* stáří vstupních dat je rozdíl `timeDefault` a `measurementOrCalculationTime/timeValue`,
+  spolehlivost udává `@supplierCalculatedDataQuality` (<<platnost>>, <<kvalita>>).
+* *Rozšíření NDIC:* odběratel, který rozšíření nezná, ho přeskočí; stav provozu `trafficStatus` je v modelu
+  (<<rozsireni>>).
+include::{kitdir}/shared/cs/zpracovani.adoc[]
+
+[[validace]]
+=== Validace
+
+include::{kitdir}/shared/cs/validace.adoc[]
+* každá kombinace segment, typ `basicData` a typ vozidla nejvýše jednou; odkaz `pertinentLocation` na existující
+  úsek sady FCD včetně verze (<<struktura>>),
+* `roa:TrafficStatus` jen pro všechna vozidla; typ vozidla u `roa:TrafficSpeed` ve
+  `forVehiclesWithCharacteristicsOf/vehicleType`, u `roa:TravelTimeData` ve `vehicleType` (<<kategorie>>),
+* `travelTimeDelay` = `travelTime` − `freeFlowTravelTime`, nejméně 0 (<<rychlost>>),
+* `trafficStatus` a stupeň provozu podle poměru aktuální rychlosti a rychlosti volného dopravního proudu
+  (<<stav>>, <<stupne>>),
+* `queueInformation` nejvýše jedno na segment; `fromPoint` a `toPoint` 0–100 s nejvýše dvěma desetinnými místy
+  (<<kolony>>),
+* atributy kvality podle <<kvalita>>; `periodDefault` a `timeDefault` v každé publikaci (<<platnost>>).
+
 [[polohy]]
 == Popisování poloh
 
